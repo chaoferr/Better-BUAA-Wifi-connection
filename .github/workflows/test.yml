@@ -1,0 +1,19 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test authentication flow (offline)
+        run: node --test tests/login.test.cjs
+      - name: Test Windows schedule configuration (no task registration)
+        shell: powershell
+        run: ./tests/schedule.test.ps1

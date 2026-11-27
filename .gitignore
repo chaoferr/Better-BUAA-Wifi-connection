@@ -1,0 +1,10 @@
+# Never publish runtime state or old versions' local credentials.
+credential.xml
+settings.json
+auth-paused.txt
+*.log
+window-fix-backup-*/
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db
